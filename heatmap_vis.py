@@ -6,7 +6,7 @@ Usage:
     python visualize_heatmap.py --checkpoint best.safetensors --images large_img.png --save-heatmap-only
     python visualize_heatmap.py --checkpoint best.safetensors --images slide.tif --stride 112 --save-overlay-only
 
-Assumes the model classes are saved in model_o.py next to this script.
+Assumes the model classes are saved in model.py next to this script.
 """
 import argparse
 from pathlib import Path
@@ -19,7 +19,7 @@ import torch
 import torch.nn.functional as F
 from PIL import Image
 
-from model_o import SRIntegratedPLIP
+from model import SRIntegratedPLIP
 
 # CLIP / PLIP normalization statistics (matches A.Normalize defaults)
 CLIP_MEAN = (0.48145466, 0.4578275, 0.40821073)
