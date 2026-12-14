@@ -7,9 +7,9 @@ This project provides an end-to-end deep-learning pipeline for detecting H. pylo
 - **Sliding-window whole-slide inference** using 224 x 224 overlapping patches
 - **CenterNet-style detection** with Gaussian heatmaps and non-maximum suppression
 - **Optional H. pylori classifier** that filters candidate detections
-- **Super-resolution head** integrated into the main detector
+- **Axuillary head** integrated into the main detector to compute reconstruction loss
 - **PyQt6 desktop application** for loading slides and adjusting confidence thresholds
-- **Heatmap, overlay, and super-resolution visualization**
+- **Heatmap, overlay visualization**
 - **Balanced positive/negative patch dataset generation**
 - **Progressive backbone unfreezing** during detector training
 
@@ -17,7 +17,7 @@ This project provides an end-to-end deep-learning pipeline for detecting H. pylo
 
 1. The tissue image is divided into overlapping 224 x 224 patches.
 2. `SRIntegratedPLIP` uses the `vinid/plip` vision backbone with a ViT feature pyramid.
-3. A detection head predicts a confidence heatmap, while an auxiliary head predicts a super-resolution image.
+3. A detection head predicts a confidence heatmap, while an auxiliary head to find the reconstruction loss.
 4. Peaks are extracted with NMS and mapped back to full-image coordinates.
 5. Overlapping detections are merged using global distance-based NMS.
 6. When a classifier checkpoint is supplied, 64 x 64 crops around each candidate are classified to retain likely H. pylori detections.
@@ -28,12 +28,12 @@ This project provides an end-to-end deep-learning pipeline for detecting H. pylo
 | --- | --- |
 | `app.py` | PyQt6 desktop application for loading and annotating tissue images |
 | `pipeline_class.py` | End-to-end sliding-window inference and optional classification pipeline |
-| `model.py` | PLIP-backed detector architecture and super-resolution head |
+| `model.py` | PLIP-backed detector architecture and auxillary head |
 | `train.py` | Detector training, validation, mAP evaluation, and checkpoint saving |
 | `augment.py` | Histopathology dataset loader with augmentation and Gaussian heatmap generation |
 | `loss.py` | CenterNet focal and supporting loss functions |
 | `slices.py` | Positive and negative 224 x 224 slice generation and dataset balancing |
-| `heatmap_vis.py` | Tiled heatmap, overlay, and super-resolution visualization |
+| `heatmap_vis.py` | Tiled heatmap, overlay, and reconstructed image visualization |
 | `classifier.ipynb` | ResNet18 classifier data preparation and training workflow |
 
 ## Requirements
@@ -146,7 +146,7 @@ Training uses:
 - A random 90/10 patch split
 - Gaussian detection heatmaps
 - CenterNet focal loss
-- An auxiliary L1 super-resolution loss
+- An auxiliary L1 reconstruction loss
 - Progressive unfreezing of selected PLIP backbone layers
 - Best-checkpoint selection by validation mAP
 
