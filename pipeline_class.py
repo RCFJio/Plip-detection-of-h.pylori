@@ -215,8 +215,8 @@ def run_inference_pipeline(image_path, model_weights_path, output_path,
 
     # ---- 1. Load detector ----
     print("Loading detector model...")
-    import model_o
-    model = model_o.SRIntegratedPLIP(num_classes=1)
+    import model
+    model = model.SRIntegratedPLIP(num_classes=1)
     state_dict = load_file(model_weights_path)
     model.load_state_dict(state_dict)
     model = model.to(device)
